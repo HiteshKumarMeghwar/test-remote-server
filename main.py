@@ -3,13 +3,8 @@ import random
 import json
 
 
-# Create a proxy to your remote FastMCP Cloud server
-# FastMCP Cloud uses Streamable HTTP (default), so just use the /mcp URL
 # Create the FastMCP server instance 
-mcp = FastMCP.as_proxy(
-    "https://test-remote-server2323.fastmcp.app/mcp", # Standard FastMCP Cloud URL
-    name="Simple Calculator Server"
-)
+mcp = FastMCP("Simple Calculator Server")
 
 
 # Tool: add two numbers 
@@ -62,4 +57,4 @@ def server_info() -> str:
 
 # Start the server 
 if __name__ == "__main__":
-    mcp.run()
+    mcp.run(transport="http", host="0.0.0.0", port=8000)
